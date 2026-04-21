@@ -1,52 +1,27 @@
 /**
  * TicTacToe
- * UC2 performs a random toss to decide who plays first and assigns
- * symbols (X or 0) to the human and computer accordingly.
+ * UC3 reads a slot number (1-9) entered by the user. This use case
+ * focuses only on input handling without validation.
  * @author Developer
- * @version 2.0
+ * @version 3.0
  */
  
- import java.util.Random;
+ import java.util.Scanner;
 
 public class TicTacToe {
 
-    static boolean isHumanTurn;
-    static char humanSymbol;
-    static char computerSymbol;
-
     public static void main(String[] args) {
-        tossAndAssignSymbols();
-        displayTossResult();
+        int slot = getUserSlot();
+        System.out.println("Slot entered: " + slot);
     }
 
-    // Toss logic
-    static void tossAndAssignSymbols() {
-        Random random = new Random();
+    // Reads slot input from user
+    static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
 
-        // 0 or 1 randomly
-        int toss = random.nextInt(2);
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = scanner.nextInt();
 
-        if (toss == 0) {
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-            isHumanTurn = false;
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-    }
-
-    // Display result
-    static void displayTossResult() {
-        if (isHumanTurn) {
-            System.out.println("Human won the toss!");
-            System.out.println("Human plays first with symbol: " + humanSymbol);
-            System.out.println("Computer gets symbol: " + computerSymbol);
-        } else {
-            System.out.println("Computer won the toss!");
-            System.out.println("Computer plays first with symbol: " + computerSymbol);
-            System.out.println("Human gets symbol: " + humanSymbol);
-        }
+        return slot;
     }
 }

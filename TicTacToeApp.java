@@ -1,37 +1,23 @@
 /**
  * TicTacToe
- * UC5 validates whether a move is inside the board boundaries
- * and whether the selected cell is empty.
+ * UC6 places a player's symbol on the board at the given position.
+ * This use case focuses on updating game state.
  * @author Developer
- * @version 5.0
+ * @version 6.0
  */
  
-
 public class TicTacToe {
 
-    static char[][] board = {
-        {'-', '-', '-'},
-        {'-', '-', '-'},
-        {'-', '-', '-'}
-    };
+    static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
-        System.out.println(isValidMove(1, 1)); // test case
+        placeMove(0, 0, 'X');
+        System.out.println(board[0][0]);
     }
 
-    // Validate move
-    static boolean isValidMove(int row, int col) {
-
-        // Check boundaries (0–2)
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+    // Placing symbol on board
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
+

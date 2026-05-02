@@ -1,37 +1,63 @@
 /**
  * TicTacToe
- * UC8 conrol the continous game loop and alternates
- * turns until the game ends.
+ * UC9 checks whether a player has won by examining 
+ * rows, columns, and diagonals. 
  * @author Developer
- * @version 8.0
+ * @version 9.0
  */
 
 public class TicTacToe {
 
-    static boolean isHumanTurn = true;
-    static boolean gameOver = false;
+    static char[][] board = new char[3][3];
+/**
+ *  Entry point of the program. Tests the win-check logic. 
+ */ 
+
 
     public static void main(String[] args) {
+        System.out.println(hasWon('X'));
+    }
+/** 
+ * Checks all possible winning patterns for the given symbol. 
+ * Input: Player symbol 
+ * Output: true if win detected. 
+ */ 
 
-        while (!gameOver) {
 
-            if (isHumanTurn) {
-                System.out.println("Human's turn");
-                // human move logic here
-            } else {
-                System.out.println("Computer's turn");
-                // computer move logic here
+    static boolean hasWon(char symbol) {
+
+        // Check rows
+        for (int row = 0; row < 3; row++) {
+            if (board[row][0] == symbol &&
+                board[row][1] == symbol &&
+                board[row][2] == symbol) {
+                return true;
             }
-
-            // Placeholder for win/draw check
-            gameOver = true;   // is only there so the sample doesn’t run forever
-							   // later that line can be replaced by real checks like: win detected, draw detected
-
-            // Switch turn
-            isHumanTurn = !isHumanTurn;
         }
+
+        // Check columns
+        for (int col = 0; col < 3; col++) {
+            if (board[0][col] == symbol &&
+                board[1][col] == symbol &&
+                board[2][col] == symbol) {
+                return true;
+            }
+        }
+
+        // Check main diagonal
+        if (board[0][0] == symbol &&
+            board[1][1] == symbol &&
+            board[2][2] == symbol) {
+            return true;
+        }
+
+        // Check opposite diagonal
+        if (board[0][2] == symbol &&
+            board[1][1] == symbol &&
+            board[2][0] == symbol) {
+            return true;
+        }
+
+        return false;
     }
 }
-
-
-

@@ -1,53 +1,37 @@
 /**
  * TicTacToe
- * UC7 allows the computer to make a random valid move
- * by reusing slot conversion and validation logic.
+ * UC8 conrol the continous game loop and alternates
+ * turns until the game ends.
  * @author Developer
- * @version 7.0
+ * @version 8.0
  */
- 
-import java.util.Random;
 
 public class TicTacToe {
 
-    static char[][] board = {
-        {'-', '-', '-'},
-        {'-', '-', '-'},
-        {'-', '-', '-'}
-    };
-
-    static char computerSymbol = 'O';
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
 
     public static void main(String[] args) {
-        computerMove();
-        printBoard(); //  to see result
-    }
 
-    // Computer makes random valid move
-    static void computerMove() {
-        Random random = new Random();
+        while (!gameOver) {
 
-        while (true) {
-            int slot = random.nextInt(9) + 1; // 1–9
-
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
-
-            // Check if valid
-            if (board[row][col] == '-') {
-                board[row][col] = computerSymbol;
-                System.out.println("Computer chose slot: " + slot);
-                break;
+            if (isHumanTurn) {
+                System.out.println("Human's turn");
+                // human move logic here
+            } else {
+                System.out.println("Computer's turn");
+                // computer move logic here
             }
-        }
-    }
 
-    // Helper to display board 
-    static void printBoard() {
-        for (int i = 0; i < 3; i++) {
-            System.out.println(board[i][0] + " " + board[i][1] + " " + board[i][2]);
+            // Placeholder for win/draw check
+            gameOver = true;   // is only there so the sample doesn’t run forever
+							   // later that line can be replaced by real checks like: win detected, draw detected
+
+            // Switch turn
+            isHumanTurn = !isHumanTurn;
         }
     }
 }
+
 
 

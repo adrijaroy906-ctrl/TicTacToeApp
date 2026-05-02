@@ -1,63 +1,37 @@
 /**
  * TicTacToe
- * UC9 checks whether a player has won by examining 
- * rows, columns, and diagonals. 
+ * UC10 checks whether the game has ended in a draw
+ * by ensuring no empty cells remain on the board. 
  * @author Developer
- * @version 9.0
+ * @version 10.0
  */
 
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
 /**
- *  Entry point of the program. Tests the win-check logic. 
- */ 
-
-
-    public static void main(String[] args) {
-        System.out.println(hasWon('X'));
+ * Entry point of the program. Tests draw detection logic.
+ */
+    
+	public static void main(String[] args) {
+        System.out.println(isDraw());
     }
-/** 
- * Checks all possible winning patterns for the given symbol. 
- * Input: Player symbol 
- * Output: true if win detected. 
- */ 
-
-
-    static boolean hasWon(char symbol) {
-
-        // Check rows
-        for (int row = 0; row < 3; row++) {
-            if (board[row][0] == symbol &&
-                board[row][1] == symbol &&
-                board[row][2] == symbol) {
-                return true;
+/**
+ * Traverses the board to check for any remaining empty cells.
+ * Output: true if draw, false otherwise.
+ */
+    static boolean isDraw() {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                if (board[r][c] == '-') {
+                    return false;
+                }
             }
         }
-
-        // Check columns
-        for (int col = 0; col < 3; col++) {
-            if (board[0][col] == symbol &&
-                board[1][col] == symbol &&
-                board[2][col] == symbol) {
-                return true;
-            }
-        }
-
-        // Check main diagonal
-        if (board[0][0] == symbol &&
-            board[1][1] == symbol &&
-            board[2][2] == symbol) {
-            return true;
-        }
-
-        // Check opposite diagonal
-        if (board[0][2] == symbol &&
-            board[1][1] == symbol &&
-            board[2][0] == symbol) {
-            return true;
-        }
-
-        return false;
+        return true;
     }
 }
